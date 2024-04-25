@@ -1,0 +1,480 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/3.3.7/css/bootstrap.min.css">
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/font-awesome/4.7.0/css/font-awesome.min.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.4.0/jquery.min.js"></script>
+    <script src="https://stackpath.bootstrapcdn.com/bootstrap/3.3.7/js/bootstrap.min.js"></script>
+    <link rel="stylesheet" href="dashboard.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/sweetalert2@11/dist/sweetalert2.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+</head>
+<body>
+    <div class="main">
+        <div class="left">
+          <ul>
+            <li class="menu-heading1">
+                <h2 class="text_head">PIMS</h2>
+            </li>
+            <li class="active"><a data-toggle="tab" href="#overview"><i class="fa fa-home fa-lg"></i> Dashboard</a></li>
+            <li><a data-toggle="tab" href="#performance"><i class="fa fa-tachometer fa-lg"></i> Complaints</a></li>
+            <li><a data-toggle="tab" href="#analytics"><i class="fa fa-line-chart fa-lg"></i> Add Complaints</a></li>
+          </ul>
+        </div>
+        <div class="right"> 
+          <div class="tab-content">
+
+            <div id="overview" class="tab-pane fade in active">
+                <div class="header">
+                    <h4>Dashboard</h4>
+                </div>
+               
+            </div>
+
+        
+            <div id="performance" class="tab-pane fade">
+              <div class="header">
+                  <h4>Complaints</h4>
+              </div>
+              <div class="box">
+                  <table class="table" id="makeEditable">
+                      <thead>
+                          <tr>
+                              <th>SI No.</th>
+                              <th>Name</th>
+                              <th>Email</th>
+                              <th>Phone</th>
+                              <th>Issue</th>
+                              <th>Priority Type</th>
+                              <th>Location ward</th>
+                              <th>Duration of the issue</th>
+                              <th>Created Date</th>
+                              <th>Status</th>
+                              <th>Actions</th>
+                          </tr>
+                      </thead>
+                      <tbody>
+                          <% allComplaints.forEach((complaint, index) => { %>
+                          <tr>
+                              <td><%= index + 1 %></td>
+                              <td><%= complaint.name %></td>
+                              <td><%= complaint.email %></td>
+                              <td><%= complaint.phone %></td>
+                              <td><%= complaint.issue %></td>
+                              <td><%= complaint.impact %></td>
+                              <td><%= complaint.location_ward %></td>
+                              <td><%= complaint.duration_of_the_issue %></td>
+                              <td><%= formatDate(complaint.createdAt) %></td>
+                              <td><div class="<%= complaint.type === 'Completed' ? 'badge-green' : 'badge-orange' %>" data-id="<%= complaint.id %>"><%= complaint.type %></div></td>
+
+                              <td>
+                                  <div class="d-flex action">
+                                        <div>
+                                            <% if (complaint.type === 'Completed') { %>
+                                                <div><button class="btn btn-warning" data-id="<%= complaint.id %>" onclick="markAsCompleted('<%= complaint.id %>')">Mark as Pending</button></div>
+                                            <% } else { %>
+                                                <button class="btn btn-info" data-id="<%= complaint.id %>" onclick="markAsCompleted('<%= complaint.id %>')">Mark as Completed</button>
+                                            <% } %>
+                                        </div>
+    
+                                      <button class="button" href="#" class="btn btn-danger" onclick="deleteComplaint('<%= complaint.id %>')">Delete</button>
+                                  </div>
+                              </td>
+                          </tr>
+                          <% }); %>
+                      </tbody>
+                  </table>
+                  <div class="popupk" id="popupk">
+                      <!-- Your edit popup content here -->
+                  </div>
+              </div>
+          </div>
+          
+         
+        <div id="analytics" class="tab-pane fade">
+            <div class="header">
+                <h4>Add Complaints</h4>
+            </div>
+            <div class="box">
+                <div class="addcomplaint">
+        
+                    <div>
+                        <label for="name">Name</label>
+                        <input type="text" id="name" placeholder="Enter Your Name" name="name"/>
+                    </div>
+                    <div>
+                        <label for="phone">Phone</label>
+                        <input type="text" id="phone" placeholder="Enter Your Phone Number" name="phone"/>
+                    </div>
+                    <div>
+                        <label for="email">Email</label>
+                        <input type="email" id="email" placeholder="Enter Your Email" name="email"/>
+                    </div>
+                    <div>
+                        <label for="issue">Issue</label>
+                        <textarea id="issue" name="issue" placeholder="Enter Your Issue" rows="4" cols="50"></textarea>
+                    </div>
+                    <div>
+                        <label for="description">Description</label>
+                        <textarea id="description" name="description" placeholder="Enter Your Description" rows="4" cols="50"></textarea>
+                    </div>
+                    <div>
+                        <label for="location_address">Full Address</label>
+                        <textarea id="location_address" name="location_address" placeholder="Enter Your Full Address" rows="4" cols="50"></textarea>
+                    </div>
+                    <div>
+                        <label for="priority">Priority Type</label>
+                        <select name="priority" id="priority">
+                            <option value="low">Low</option>
+                            <option value="medium">Medium</option>
+                            <option value="high">High</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label for="location">Location Ward</label>
+                        <input type="text" id="location_ward" placeholder="Enter Location Ward" name="location_ward"/>
+                    </div>
+                    <input type="hidden" id="type" value="Pending" name="type"/>
+                    <div>
+                        <label for="duration">Duration of the Issue</label>
+                        <input type="text" id="duration" placeholder="Enter Duration" name="duration"/>
+                    </div>
+        
+                   
+                    <div>
+                        <button id="submitComplaint" class="btn btn-primary">Submit Complaint</button>
+                    </div>
+                    
+        
+                </div>
+            </div>
+        </div>
+        
+           
+        </div>
+        
+        </div>
+      </div>
+      <script>
+          $ = function(id) {
+           return document.getElementById(id);
+            }
+
+           var show = function(id) {
+           	$(id).style.display ='block';
+           }
+           var hide = function(id) {
+           	$(id).style.display ='none';
+           }
+           function deleteComplaint(complaintId){
+                Swal.fire({
+                    title: "Are you sure you want to delete this Complaint",
+                    text: '',
+                    icon: "warning"
+                }).then(()=>{
+                    fetch(`delete-complaint/${complaintId}`, {
+                        method: 'GET'
+                    })
+                    .then(response => {
+                        if (!response.ok) {
+                            throw new Error('Network response was not ok');
+                        }
+                        return response.json(); 
+                    })
+                    .then(data => {
+                        const rowToRemove = document.querySelector(`tr[data-id="${data._id}"]`);
+                        rowToRemove.parentNode.removeChild(rowToRemove);
+                        Swal.fire({
+                            title: "Complaint Deleted Successfully",
+                            text: '',
+                            icon: "success"
+                        });
+                    })
+                    .catch(error => {
+                        console.error('There was a problem with your fetch operation:', error);
+                    });
+                });
+           }
+           function markAsCompleted(complaintId){
+                fetch(`status-change/${complaintId}`, {
+                    method: 'GET'
+                })
+                .then(response => {
+                    if (!response.ok) {
+                        throw new Error('Network response was not ok');
+                    }
+                    return response.json(); 
+                })
+                .then(data => {
+                    if (data.type === 'Completed') {
+                        document.querySelector(`button[data-id="${data._id}"]`).innerHTML = 'Mark as Pending';
+                        document.querySelector(`div[data-id="${data._id}"]`).innerHTML = 'Completed';
+                        document.querySelector(`button[data-id="${data._id}"]`).classList.remove('btn-info');
+                        document.querySelector(`button[data-id="${data._id}"]`).classList.add('btn-warning');
+                    } else {
+                        document.querySelector(`button[data-id="${data._id}"]`).innerHTML = 'Mark as Completed';
+                        document.querySelector(`div[data-id="${data._id}"]`).innerHTML = 'Pending';
+                        document.querySelector(`button[data-id="${data._id}"]`).classList.remove('btn-warning');
+                        document.querySelector(`button[data-id="${data._id}"]`).classList.add('btn-info');
+                    }
+
+                   Swal.fire({
+                        title: "Status Changed Successfully",
+                        text: '',
+                        icon: "success"
+                    });
+                })
+                .catch(error => {
+                    console.error('There was a problem with your fetch operation:', error);
+                });
+            }
+            document.getElementById("submitComplaint").addEventListener("click", function(event) {
+                event.preventDefault(); 
+
+                var formData = {
+                    name: document.getElementById("name").value,
+                    phone: document.getElementById("phone").value,
+                    email: document.getElementById("email").value,
+                    issue: document.getElementById("issue").value,
+                    priority: document.getElementById("priority").value,
+                    location_ward: document.getElementById("location_ward").value,
+                    duration: document.getElementById("duration").value,
+                    location_address: document.getElementById("location_address").value,
+                    description: document.getElementById("description").value,
+                    type: document.getElementById("type").value
+                };
+
+                fetch("add-complaint", {
+                    method: "POST",
+                    headers: {
+                        "Content-Type": "application/json"
+                    },
+                    body: JSON.stringify(formData)
+                })
+                .then(response => {
+                    if (!response.ok) {
+                        throw new Error("Network response was not ok");
+                    }
+                    return response.json();
+                })
+                .then(data => {
+                   
+                    console.log("Complaint submitted successfully:", data);
+                    
+                    Swal.fire({
+                        title: "Complaint Submitted Successfully",
+                        text: '',
+                        icon: "success"
+                    });
+                    
+                    document.getElementById("name").value = "";
+                    document.getElementById("phone").value = "";
+                    document.getElementById("email").value = "";
+                    document.getElementById("issue").value = "";
+                    document.getElementById("priority").value = "";
+                    document.getElementById("location_ward").value = "";
+                    document.getElementById("duration").value = "";
+                    document.getElementById("location_address").value = "";
+                    document.getElementById("description").value = "";
+                    document.getElementById("type").value = "";
+                })
+                .catch(error => {
+                    console.error("There was a problem with your fetch operation:", error);
+                });
+            });
+
+      </script>
+</body>
+
+</html>
+
+
+<style>
+  .main {
+    width: 100%;
+    height: 100vh;
+    display: flex;
+}
+.left {
+    width: 250px;
+    height: 100%;
+    background-color: #141b2d;
+}
+.right{
+    height: 100%;
+    width: -webkit-fill-available;
+}
+ol, ul{
+    list-style: none;
+    padding: 0px;
+}
+li{
+    padding: 15px;
+    color: #fff;
+}
+li a{
+    color: #fff;
+}
+li a:hover{
+    color: #fff;
+    text-decoration: none;
+}
+li.active{
+    background-color: #2b3245;
+}
+.menu-heading{
+    background-color: black;
+}
+li .fa{
+    margin-right: 10px;
+}
+.header{
+    background-color: rgb(255, 255, 255);
+    box-shadow: rgba(0, 0, 0, 0.24) 0px 3px 8px;
+}
+.header h4{
+    color: rgb(0, 0, 0);
+    margin: 0px;
+    padding: 15px;
+}
+.text_head{
+    margin: 0px !important;
+    font-style: italic;
+}
+.menu-heading1{
+    background-color: rgb(0, 0, 0); 
+    padding: 8px !important;
+    border-bottom: 1px solid #515151;
+}
+.d-flex{
+    display: flex;
+}
+.action p{
+  color: #000;
+  font-weight: 600;
+  margin-right: 10px;
+}
+.box{
+    padding: 15px;
+}
+.addcomplaint{
+    max-width: 300px;
+}
+input{
+    border-radius: 10px;
+    border: 1px solid #d2d2d2;
+    width: 100%;
+    padding: 10px;
+}
+textarea{
+    border-radius: 10px;
+    border: 1px solid #d2d2d2;
+    width: 100%;
+    padding: 10px;
+}
+select{
+    border-radius: 10px;
+    border: 1px solid #d2d2d2;
+    width: 100%;
+    padding: 10px;
+}
+label{
+margin-bottom: 10px;
+}
+
+.addcomplaint1{
+    background-color: white;
+    padding: 15px;
+    border-radius: 15px;
+}
+
+.popup {
+    display: none;
+    position: fixed;
+    padding: 10px;
+    max-width: 380px;
+    left: 50%;
+    margin-left: -150px;
+    height: 180px;
+    top: 50%;
+    margin-top: -100px;
+
+    z-index: 20;
+  }
+  
+  #popup:after {
+    position: fixed;
+    content: "";
+    top: 0;
+    left: 0;
+    bottom: 0;
+    right: 0;
+    background: rgba(0,0,0,0.5);
+    z-index: -2;
+  }
+  
+  #popup:before {
+    position: absolute;
+    content: "";
+    top: 0;
+    left: 0;
+    bottom: 0;
+    right: 0;
+    z-index: -1;
+  }
+
+
+  .popupk {
+    display: none;
+    position: fixed;
+    padding: 10px;
+    max-width: 380px;
+    left: 50%;
+    margin-left: -150px;
+    height: 180px;
+    top: 50%;
+    margin-top: -100px;
+    z-index: 20;
+  }
+  
+  #popupk:after {
+    position: fixed;
+    content: "";
+    top: 0;
+    left: 0;
+    bottom: 0;
+    right: 0;
+    background: rgba(0,0,0,0.5);
+    z-index: -2;
+  }
+  
+  #popupk:before {
+    position: absolute;
+    content: "";
+    top: 0;
+    left: 0;
+    bottom: 0;
+    right: 0;
+    z-index: -1;
+  }
+  .mr-3 {
+    margin-right: 10px;
+  }
+  .badge-green {
+    background-color: green;
+    color: white;
+    padding: 5px 10px;
+    border-radius: 5px;
+}
+
+.badge-orange {
+    background-color: orange;
+    color: white;
+    padding: 5px 10px;
+    border-radius: 5px;
+}
+</style>
+

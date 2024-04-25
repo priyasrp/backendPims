@@ -1,0 +1,170 @@
+.main {
+    width: 100%;
+    height: 100vh;
+    display: flex;
+}
+.left {
+    width: 250px;
+    height: 100%;
+    background-color: #141b2d;
+}
+.right{
+    height: 100%;
+    width: -webkit-fill-available;
+}
+ol, ul{
+    list-style: none;
+    padding: 0px;
+}
+li{
+    padding: 15px;
+    color: #fff;
+}
+li a{
+    color: #fff;
+}
+li a:hover{
+    color: #fff;
+    text-decoration: none;
+}
+li.active{
+    background-color: #2b3245;
+}
+.menu-heading{
+    background-color: black;
+}
+li .fa{
+    margin-right: 10px;
+}
+.header{
+    background-color: rgb(255, 255, 255);
+    box-shadow: rgba(0, 0, 0, 0.24) 0px 3px 8px;
+}
+.header h4{
+    color: rgb(0, 0, 0);
+    margin: 0px;
+    padding: 15px;
+}
+.text_head{
+    margin: 0px !important;
+    font-style: italic;
+}
+.menu-heading1{
+    background-color: rgb(0, 0, 0); 
+    padding: 8px !important;
+    border-bottom: 1px solid #515151;
+}
+.d-flex{
+    display: flex;
+}
+.action p{
+  color: #000;
+  font-weight: 600;
+  margin-right: 10px;
+}
+.box{
+    padding: 15px;
+}
+.addcomplaint{
+    max-width: 300px;
+}
+input{
+    border-radius: 10px;
+    border: 1px solid #d2d2d2;
+    width: 100%;
+    padding: 10px;
+}
+textarea{
+    border-radius: 10px;
+    border: 1px solid #d2d2d2;
+    width: 100%;
+    padding: 10px;
+}
+select{
+    border-radius: 10px;
+    border: 1px solid #d2d2d2;
+    width: 100%;
+    padding: 10px;
+}
+label{
+margin-bottom: 10px;
+}
+
+.addcomplaint1{
+    background-color: white;
+    padding: 15px;
+    border-radius: 15px;
+}
+
+.popup {
+    display: none;
+    position: fixed;
+    padding: 10px;
+    max-width: 380px;
+    left: 50%;
+    margin-left: -150px;
+    height: 180px;
+    top: 50%;
+    margin-top: -100px;
+
+    z-index: 20;
+  }
+  
+  #popup:after {
+    position: fixed;
+    content: "";
+    top: 0;
+    left: 0;
+    bottom: 0;
+    right: 0;
+    background: rgba(0,0,0,0.5);
+    z-index: -2;
+  }
+  
+  #popup:before {
+    position: absolute;
+    content: "";
+    top: 0;
+    left: 0;
+    bottom: 0;
+    right: 0;
+    z-index: -1;
+  }
+
+
+  .popupk {
+    display: none;
+    position: fixed;
+    padding: 10px;
+    max-width: 380px;
+    left: 50%;
+    margin-left: -150px;
+    height: 180px;
+    top: 50%;
+    margin-top: -100px;
+    z-index: 20;
+  }
+  
+  #popupk:after {
+    position: fixed;
+    content: "";
+    top: 0;
+    left: 0;
+    bottom: 0;
+    right: 0;
+    background: rgba(0,0,0,0.5);
+    z-index: -2;
+  }
+  
+  #popupk:before {
+    position: absolute;
+    content: "";
+    top: 0;
+    left: 0;
+    bottom: 0;
+    right: 0;
+    z-index: -1;
+  }
+  .mr-3 {
+    margin-right: 10px;
+  }
