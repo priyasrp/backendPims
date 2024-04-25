@@ -31,7 +31,34 @@
                 <div class="header">
                     <h4>Dashboard</h4>
                 </div>
-               
+                <div class="box">
+                    <div class="container">
+                        <div class="">
+                            <h1 class="text_customer">Panchayat Issue Management System</h1>
+                        </div>
+                        <div class="dashboard">
+                            <div class="card">
+                                <h2>Total Issues</h2>
+                                <p>50</p>
+                            </div>
+                            <div class="card">
+                                <h2>Open Issues</h2>
+                                <p>25</p>
+                            </div>
+                            <div class="card">
+                                <h2>Closed Issues</h2>
+                                <p>25</p>
+                            </div>
+                            <div class="card">
+                                <h2>Assigned Issues</h2>
+                                <p>10</p>
+                            </div>
+                            <!-- Add more cards for additional metrics -->
+                        </div>
+                    </div>
+                    
+                    
+                </div>
             </div>
 
         
@@ -293,12 +320,47 @@
 
 
 <style>
+    .text_customer{
+        color: greenyellow;
+        margin-bottom: 10px;
+    }
+    .container {
+        margin: 20px auto;
+        padding: 20px;
+        background-color: #fff;
+        border-radius: 5px;
+        box-shadow: 0 0 10px rgba(0,0,0,0.1);
+    }
+
+    .header h1 {
+        color: #333;
+    }
+    .dashboard {
+        display: flex;
+        flex-wrap: wrap;
+        /* display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: 20px; */
+    }
+    .card {
+        width: 40%;
+        margin: 10px;
+        padding: 20px;
+        background-color: #f9f9f9;
+        border-radius: 5px;
+        box-shadow: 0 0 5px rgba(0,0,0,0.1);
+    }
+    .card h2 {
+        color: #333;
+        margin-bottom: 10px;
+    }
   .main {
     width: 100%;
     height: 100vh;
     display: flex;
 }
 .left {
+    min-width: 250px;
     width: 250px;
     height: 100%;
     background-color: #141b2d;
