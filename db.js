@@ -1,5 +1,5 @@
 const mongoose = require('mongoose');
-const connectionString = "mongodb://127.0.0.1:27017/clg_project";
+const connectionString = "mongodb+srv://demoproject:!QAZ1qaz%40WSX2wsx@cluster0.qzopqjz.mongodb.net/clg_project";
 const connect = async () => {
   try {
       await mongoose.connect(connectionString, {
